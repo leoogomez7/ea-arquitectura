@@ -213,8 +213,8 @@ img { display: block; width: 100%; object-fit: cover; }
 .brand-type strong { font-size: 33px; font-weight: 600; }
 .brand-type span { font-size: 10px; }
 .desktop-nav { display: flex; align-items: center; gap: 29px; }
-.desktop-nav>a { color: #000; font-size: 10px; text-decoration: none; transition: color .2s; }
-.desktop-nav>a:hover, .desktop-nav>a.active { color: #000; }
+.desktop-nav>a { color: var(--foreground); font-size: 10px; text-decoration: none; transition: color .2s; }
+.desktop-nav>a:hover, .desktop-nav>a.active { color: var(--foreground); }
 .desktop-nav>a.nav-project-button, .desktop-nav>a.nav-project-button svg { color: var(--ink); }
 .mobile-toggle { display: none; }
 .hero-ma { height: 94svh; min-height: 700px; max-height: 1060px; position: relative; overflow: hidden; }
