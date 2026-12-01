@@ -13,6 +13,6 @@ export default defineConfig({
       srcDirectory: "src",
     }),
     viteReact(),
-    nitro({ preset: "cloudflare-module" }),
+    nitro({ preset: "vercel" }),
   ],
 });
