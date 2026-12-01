@@ -1,4 +1,4 @@
-import { useRef, useState, type FormEvent } from 'react';
+import { useRef, useState } from 'react';
 import { ArrowUpRight, Upload, X, FileText } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { fileError, MAX_FILES } from '@/lib/contact-validation';
@@ -15,11 +15,8 @@ export function ContactForm() {
     setFiles(current => [...current, ...incoming]);
     setStatus('');
   }
-  function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setStatus('El envío de consultas todavía no está habilitado. No se enviaron tus datos ni tus archivos.');
-  }
-  return <form onSubmit={submit} className="form-grid">
+  return <form onSubmit={event => event.preventDefault()} className="form-grid">
+    <p className="form-disclosure span-two" role="note">El canal de recepción todavía no está configurado. No completes ni adjuntes información: no se enviarán tus datos ni tus archivos.</p>
     <div className="form-field"><label htmlFor="name">Nombre y apellido *</label><input id="name" name="name" autoComplete="name" required placeholder="Tu nombre" maxLength={100} /></div>
     <div className="form-field"><label htmlFor="email">Email *</label><input id="email" name="email" type="email" autoComplete="email" required placeholder="tu@email.com" maxLength={200} /></div>
     <div className="form-field"><label htmlFor="phone">Teléfono / WhatsApp *</label><input id="phone" name="phone" type="tel" autoComplete="tel" required placeholder="Código de área + número" maxLength={40} /></div>
@@ -35,8 +32,8 @@ export function ContactForm() {
       <input ref={input} aria-label="Adjuntar archivos" className="sr-only" type="file" accept=".jpg,.jpeg,.png,.webp,.pdf" multiple onChange={event => { addFiles(Array.from(event.target.files ?? [])); event.target.value = ''; }} />
     </div>
     {files.length > 0 && <ul className="upload-list span-two">{files.map((file, index) => <li key={`${file.name}-${index}`}><FileText size={16} /><span className="flex-1">{file.name}</span><Button variant="editorial" type="button" aria-label={`Eliminar ${file.name}`} onClick={() => setFiles(current => current.filter((_, i) => index !== i))}><X size={16} /></Button></li>)}</ul>}
-    <p className="form-disclosure span-two">El canal de recepción está pendiente de configuración. Los archivos seleccionados permanecen en tu dispositivo.</p>
-    <Button type="submit" variant="architectural" className="justify-self-start">ENVIAR CONSULTA <ArrowUpRight /></Button>
+    <p className="form-disclosure span-two">Los archivos que selecciones permanecen en tu dispositivo; no se envían.</p>
+    <Button type="submit" variant="architectural" className="justify-self-start" disabled>ENVÍO NO DISPONIBLE <ArrowUpRight /></Button>
     {status && <p className="form-status span-two" role="status">{status}</p>}
   </form>;
 }
