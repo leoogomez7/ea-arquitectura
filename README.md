@@ -50,7 +50,7 @@ El proyecto está desarrollado con un enfoque modular, rápido y seguro, garanti
 **Compatibilidad Multi-Navegador:** Funcionamiento consistente en los principales navegadores del mercado (Chrome, Safari, Firefox, Edge).
 
 ### Infraestructura & Cloud
-Despliegue Moderno en la Nube: Alojamiento optimizado para una velocidad de carga y respuesta inmediata.
+**Despliegue Moderno en la Nube:** Alojamiento optimizado para una velocidad de carga y respuesta inmediata.
 
 ---
 
