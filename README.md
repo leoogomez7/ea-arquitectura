@@ -37,19 +37,19 @@ Esta plataforma actúa como una tarjeta de presentación digital y catálogo de 
 ## 🛠️ Stack Tecnológico
 El proyecto está desarrollado con un enfoque modular, rápido y seguro, garantizando una excelente experiencia de ejecución tanto en desarrollo como en producción.
 
-###Frontend & UI
+### Frontend & UI
 **Tecnologías Web Modernas:** Estructura modular orientada a un rendimiento y renderizado ultrarrápido.
 
 **Diseño Adaptativo:** Estilos limpios y flexibles para una visualización perfecta de planos, renders, fotografías y textos en cualquier pantalla.
 
 **Lógica de Cliente:** Scripts optimizados para la navegación fluida, transiciones y presentación interactiva del contenido.
 
-###Calidad de Código & Estándares
+### Calidad de Código & Estándares
 **Clean Code:** Código estructurado, comentado y modular, facilitando futuras ampliaciones, incorporación de nuevos proyectos o personalizaciones del sistema.
 
 **Compatibilidad Multi-Navegador:** Funcionamiento consistente en los principales navegadores del mercado (Chrome, Safari, Firefox, Edge).
 
-###Infraestructura & Cloud
+### Infraestructura & Cloud
 Despliegue Moderno en la Nube: Alojamiento optimizado para una velocidad de carga y respuesta inmediata.
 
 ---
