@@ -1,8 +1,18 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { filterProjects, projects, studioContact } from '@/lib/architecture-data';
 import { fileError } from '@/lib/contact-validation';
 
 describe('Architecture content rules', () => {
+  it('allows search crawlers and publishes the canonical sitemap URL', () => {
+    const robots = readFileSync('public/robots.txt', 'utf8');
+    const sitemap = readFileSync('public/sitemap.xml', 'utf8');
+
+    expect(robots).toMatch(/User-agent:\s*Googlebot\s+Allow:\s*\//);
+    expect(robots).toContain('Sitemap: https://ea-arquitectura.vercel.app/sitemap.xml');
+    expect(sitemap).toContain('<loc>https://ea-arquitectura.vercel.app/</loc>');
+  });
+
   it('shows all six conceptual projects for Todos', () => expect(filterProjects('Todos')).toHaveLength(6));
   it('filters viviendas separately from commercial work', () => {
     expect(filterProjects('Viviendas').map(project => project.name)).toEqual(['Casa Patio', 'Casa Luz', 'Casa Terraza']);

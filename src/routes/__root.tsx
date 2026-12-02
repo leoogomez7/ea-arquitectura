@@ -75,14 +75,16 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
-    // Replace these placeholders with the app's name and description when first building the app.
-    // Each content route, / included, must still set its own head(). Never add og:image or
-    // twitter:image here: every page without its own would inherit the root's preview image.
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "EA Arquitectura | Arquitectura con identidad" },
-      { name: "description", content: "Diseño, proyecto y dirección de obra. EA Arquitectura." },
+      {
+        name: "description",
+        content:
+          "Estudio de arquitectura en Merlo, Buenos Aires. Diseño arquitectónico, dirección de obra e interiorismo para crear espacios con identidad.",
+      },
+      { name: "robots", content: "index, follow" },
       { name: "author", content: "EA Arquitectura" },
       { property: "og:title", content: "EA Arquitectura" },
       { property: "og:description", content: "Arquitectura con identidad, equilibrio y propósito." },
@@ -90,6 +92,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
+      { rel: "canonical", href: "https://ea-arquitectura.vercel.app/" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;600&family=Manrope:wght@300;400;500;600;700&display=swap" },

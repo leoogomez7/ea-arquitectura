@@ -4,8 +4,9 @@ import { Portfolio, Gallery } from '@/components/architecture/portfolio';
 
 export const Route = createFileRoute('/')({
   head: () => ({ meta: [
-    { title: 'EA Arquitectura | Estudio de Arquitectura y Diseño' },
-    { name: 'description', content: 'Estudio de arquitectura especializado en diseño, desarrollo de proyectos, dirección de obra e interiorismo. Creamos espacios con identidad y propósito.' },
+    { title: 'EA Arquitectura en Merlo | Diseño y Dirección de Obra' },
+    { name: 'description', content: 'Estudio de arquitectura en Merlo, Buenos Aires. Proyecto arquitectónico, dirección de obra e interiorismo para diseñar espacios con identidad y propósito.' },
+    { name: 'robots', content: 'index, follow' },
     { property: 'og:title', content: 'EA Arquitectura | Arquitectura con identidad' },
     { property: 'og:description', content: 'Diseñamos espacios con identidad, equilibrio y propósito. Proyecto arquitectónico, dirección de obra e interiorismo.' },
     { property: 'og:type', content: 'website' },
