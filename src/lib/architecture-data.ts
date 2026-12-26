@@ -36,3 +36,11 @@ export const stages = [
   ['Entrega', 'La idea se transforma en un espacio para habitar.'],
 ];
 export const studioContact = { email: '', whatsapp: '', instagram: '', address: 'Merlo, Buenos Aires', mapsUrl: '' };
+export const socialLinks = [
+  { name: 'Instagram', href: 'https://www.instagram.com/' },
+  { name: 'WhatsApp', href: 'https://www.whatsapp.com/' },
+  { name: 'Facebook', href: 'https://www.facebook.com/' },
+  { name: 'X', href: 'https://x.com/' },
+  { name: 'Threads', href: 'https://www.threads.net/' },
+] as const;
+export type SocialLinkName = (typeof socialLinks)[number]['name'];

@@ -8,9 +8,19 @@ import {
   MessageCircle,
   Instagram,
   Globe,
+  AtSign,
+  Facebook,
+  Share2,
+  X as XSocial,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { images, services, stages, studioContact } from "@/lib/architecture-data";
+import {
+  images,
+  services,
+  stages,
+  socialLinks,
+  type SocialLinkName,
+} from "@/lib/architecture-data";
 import { ContactForm } from "./contact-form";
 
 const navigation = [
@@ -20,6 +30,47 @@ const navigation = [
   ["servicios", "SERVICIOS"],
   ["contacto", "CONTACTO"],
 ] as const;
+const socialIcons = {
+  Instagram,
+  WhatsApp: MessageCircle,
+  Facebook,
+  X: XSocial,
+  Threads: AtSign,
+} satisfies Record<SocialLinkName, typeof Instagram>;
+
+function SocialLinks({ className, iconOnly = false }: { className: string; iconOnly?: boolean }) {
+  return socialLinks.map(({ name, href }) => {
+    const Icon = socialIcons[name];
+    return (
+      <a
+        key={name}
+        className={className}
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={name}
+        title={name}
+      >
+        <Icon size={18} strokeWidth={1.7} aria-hidden="true" />
+        {!iconOnly && <span>{name}</span>}
+      </a>
+    );
+  });
+}
+
+function SocialBand() {
+  return (
+    <section className="social-band" aria-label="Redes sociales">
+      <div className="container-ma social-band-inner">
+        <p className="social-band-title">Redes sociales</p>
+        <nav className="social-links" aria-label="Enlaces a redes sociales">
+          <SocialLinks className="social-link" />
+        </nav>
+      </div>
+    </section>
+  );
+}
+
 export function Brand() {
   return (
     <a className="brand-logo" href="#inicio" aria-label="EA Arquitectura — inicio">
@@ -419,6 +470,15 @@ export function Location() {
 export function Footer() {
   return (
     <>
+      <SocialBand />
+      <details className="social-bubble">
+        <summary aria-label="Abrir redes sociales" title="Redes sociales">
+          <Share2 size={21} strokeWidth={1.8} aria-hidden="true" />
+        </summary>
+        <nav className="social-bubble-panel" aria-label="Redes sociales">
+          <SocialLinks className="social-link" iconOnly />
+        </nav>
+      </details>
       <footer className="footer-ma">
         <div className="footer-copy">
           <p>© 2026 EA Arquitectura. Todos los derechos reservados.</p>
@@ -443,15 +503,6 @@ export function Footer() {
           </p>
         </div>
       </footer>
-      <Button variant="editorial" asChild className="contact-float">
-        <a
-          href={studioContact.whatsapp || "#contacto"}
-          aria-label={studioContact.whatsapp ? "Contactar por WhatsApp" : "Ir a contacto"}
-          title={studioContact.whatsapp ? "WhatsApp" : "Contacto"}
-        >
-          <MessageCircle size={22} strokeWidth={1.4} />
-        </a>
-      </Button>
     </>
   );
 }
