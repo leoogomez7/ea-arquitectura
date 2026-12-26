@@ -22,9 +22,8 @@ const navigation = [
 ] as const;
 export function Brand() {
   return (
-    <a className="brand-type" href="#inicio" aria-label="EA Arquitectura — inicio">
-      <strong>EA</strong>
-      <span>ARQUITECTURA</span>
+    <a className="brand-logo" href="#inicio" aria-label="EA Arquitectura — inicio">
+      <img src="/logo.png" alt="" width={54} height={54} />
     </a>
   );
 }
