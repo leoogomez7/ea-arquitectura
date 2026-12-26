@@ -10,7 +10,6 @@ import {
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
-import logo from "../assets/logo.png";
 import appCss from "../styles.css?url";
 import { reportApplicationError } from "../lib/application-error-reporting";
 
@@ -86,15 +85,25 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content:
           "Estudio de arquitectura en Merlo, Buenos Aires. Diseño arquitectónico, dirección de obra e interiorismo para crear espacios con identidad.",
       },
-      { name: "robots", content: "index, follow" },
+      { name: "robots", content: "index, follow, max-image-preview:large" },
       { name: "author", content: "EA Arquitectura" },
+      { property: "og:site_name", content: "EA Arquitectura" },
       { property: "og:title", content: "EA Arquitectura" },
+      {
+        property: "og:image",
+        content: "https://ea-arquitectura.vercel.app/favicon.png",
+      },
+      { property: "og:image:alt", content: "Logo de EA Arquitectura" },
       {
         property: "og:description",
         content: "Arquitectura con identidad, equilibrio y propósito.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      {
+        name: "twitter:image",
+        content: "https://ea-arquitectura.vercel.app/favicon.png",
+      },
     ],
     links: [
       { rel: "canonical", href: "https://ea-arquitectura.vercel.app/" },
@@ -108,7 +117,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: logo, type: "image/png" },
+      { rel: "icon", href: "/favicon.png", type: "image/png" },
     ],
   }),
   shellComponent: RootShell,
@@ -122,6 +131,18 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="es">
       <head>
         <HeadContent />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              name: "EA Arquitectura",
+              alternateName: "EA Arquitectura",
+              url: "https://ea-arquitectura.vercel.app/",
+            }),
+          }}
+        />
       </head>
       <body>
         {children}
