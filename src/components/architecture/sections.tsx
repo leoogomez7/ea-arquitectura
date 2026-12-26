@@ -13,6 +13,7 @@ import {
   X as XSocial,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import logo from "@/assets/logo.png";
 import {
   images,
   services,
@@ -105,7 +106,7 @@ function SocialBand() {
 export function Brand() {
   return (
     <a className="brand-logo" href="#inicio" aria-label="EA Arquitectura — inicio">
-      <img src="/logo.png" alt="" width={54} height={54} />
+      <img src={logo} alt="" width={54} height={54} />
     </a>
   );
 }
