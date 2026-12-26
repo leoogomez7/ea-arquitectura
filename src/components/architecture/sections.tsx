@@ -5,7 +5,6 @@ import {
   Menu,
   X,
   MapPin,
-  MessageCircle,
   Instagram,
   Globe,
   AtSign,
@@ -32,15 +31,33 @@ const navigation = [
 ] as const;
 const socialIcons = {
   Instagram,
-  WhatsApp: MessageCircle,
   Facebook,
   X: XSocial,
   Threads: AtSign,
-} satisfies Record<SocialLinkName, typeof Instagram>;
+} satisfies Omit<Record<SocialLinkName, typeof Instagram>, "WhatsApp">;
+
+function WhatsAppIcon({ size, strokeWidth }: { size: number; strokeWidth: number }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M20.1 11.5a8.1 8.1 0 0 1-11.9 7.1L4 20l1.4-4.1a8.1 8.1 0 1 1 14.7-4.4Z" />
+      <path d="M8.7 8.4c.2-.3.7-.4 1-.1l1.1 1.7c.2.3.2.7-.1.9l-.6.6a7 7 0 0 0 2.8 2.8l.6-.6c.3-.3.6-.3.9-.1l1.7 1.1c.3.2.3.7 0 1l-.6.6c-.4.4-1 .6-1.5.4a10.3 10.3 0 0 1-6.2-6.2c-.2-.5 0-1.1.4-1.5l.5-.6Z" />
+    </svg>
+  );
+}
 
 function SocialLinks({ className, iconOnly = false }: { className: string; iconOnly?: boolean }) {
   return socialLinks.map(({ name, href }) => {
-    const Icon = socialIcons[name];
+    const Icon = name === "WhatsApp" ? WhatsAppIcon : socialIcons[name];
     return (
       <a
         key={name}
@@ -51,7 +68,7 @@ function SocialLinks({ className, iconOnly = false }: { className: string; iconO
         aria-label={name}
         title={name}
       >
-        <Icon size={18} strokeWidth={1.7} aria-hidden="true" />
+        <Icon size={18} strokeWidth={1.7} />
         {!iconOnly && <span>{name}</span>}
       </a>
     );
@@ -60,12 +77,26 @@ function SocialLinks({ className, iconOnly = false }: { className: string; iconO
 
 function SocialBand() {
   return (
-    <section className="social-band" aria-label="Redes sociales">
+    <section className="social-band" aria-label="Estudio y redes sociales">
       <div className="container-ma social-band-inner">
-        <p className="social-band-title">Redes sociales</p>
-        <nav className="social-links" aria-label="Enlaces a redes sociales">
-          <SocialLinks className="social-link" />
-        </nav>
+        <div className="studio-location">
+          <span className="social-band-title">Nuestro estudio</span>
+          <a
+            className="location-link"
+            href="https://www.google.com/maps/search/?api=1&query=Merlo%2C%20Buenos%20Aires"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <MapPin size={18} strokeWidth={1.7} aria-hidden="true" />
+            <span>Merlo, Buenos Aires</span>
+          </a>
+        </div>
+        <div className="social-group">
+          <p className="social-band-title">Redes sociales</p>
+          <nav className="social-links" aria-label="Enlaces a redes sociales">
+            <SocialLinks className="social-link" />
+          </nav>
+        </div>
       </div>
     </section>
   );
@@ -443,26 +474,6 @@ export function Contact() {
           </div>
         </div>
         <ContactForm />
-      </div>
-    </section>
-  );
-}
-export function Location() {
-  return (
-    <section className="location-band">
-      <div className="container-ma location-inner">
-        <div>
-          <div className="eyebrow">ENCONTRÉMONOS</div>
-          <h2>
-            Estamos para acompañar
-            <br />
-            tu próximo proyecto.
-          </h2>
-        </div>
-        <div className="location-placeholder">
-          <MapPin size={25} strokeWidth={1} />
-          <span>Merlo, Buenos Aires</span>
-        </div>
       </div>
     </section>
   );

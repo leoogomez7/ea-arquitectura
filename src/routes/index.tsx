@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { Header, Hero, Vision, Studio, Services, Methodology, Impact, Philosophy, Contact, Location, Footer } from '@/components/architecture/sections';
+import { Header, Hero, Vision, Studio, Services, Methodology, Impact, Philosophy, Contact, Footer } from '@/components/architecture/sections';
 import { Portfolio, Gallery } from '@/components/architecture/portfolio';
 
 export const Route = createFileRoute('/')({
@@ -15,5 +15,5 @@ export const Route = createFileRoute('/')({
   component: Index,
 });
 function Index() {
-  return <><Header /><main><Hero /><Vision /><Portfolio /><Studio /><Services /><Methodology /><Impact /><Gallery /><Philosophy /><Contact /><Location /></main><Footer /></>;
+  return <><Header /><main><Hero /><Vision /><Portfolio /><Studio /><Services /><Methodology /><Impact /><Gallery /><Philosophy /><Contact /></main><Footer /></>;
 }
