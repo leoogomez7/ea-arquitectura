@@ -1,6 +1,7 @@
 import hero480 from '@/assets/optimized/residence-hero-480.webp';
 import hero768 from '@/assets/optimized/residence-hero-768.webp';
 import hero1024 from '@/assets/optimized/residence-hero-1024.webp';
+import hero1280 from '@/assets/optimized/residence-hero-1280.webp';
 import patio480 from '@/assets/optimized/courtyard-480.webp';
 import patio768 from '@/assets/optimized/courtyard-768.webp';
 import patio1024 from '@/assets/optimized/courtyard-1024.webp';
@@ -33,7 +34,12 @@ function responsiveImage(
 }
 
 export const images = {
-  hero: responsiveImage(hero480, hero768, hero1024, 1672, 940),
+  hero: {
+    src: hero768,
+    srcSet: `${hero480} 480w, ${hero768} 768w, ${hero1024} 1024w, ${hero1280} 1280w`,
+    width: 1672,
+    height: 940,
+  },
   patio: responsiveImage(patio480, patio768, patio1024, 1536, 1024),
   interior: responsiveImage(interior480, interior768, interior1024, 1024, 1536),
   urban: responsiveImage(urban480, urban768, urban1024, 1536, 1024),

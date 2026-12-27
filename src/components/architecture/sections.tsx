@@ -204,7 +204,7 @@ export function Hero() {
         className="hero-image"
         src={images.hero.src}
         srcSet={images.hero.srcSet}
-        sizes="(max-width: 760px) 140vw, 100vw"
+        sizes="(max-width: 760px) 300vw, 100vw"
         alt="Residencia contemporánea de hormigón y piedra junto a un espejo de agua — imagen conceptual"
         fetchPriority="high"
         width={images.hero.width}
@@ -416,7 +416,7 @@ export function Philosophy() {
       <img
         src={images.terrace.src}
         srcSet={images.terrace.srcSet}
-        sizes="100vw"
+        sizes="(max-width: 760px) 230vw, 100vw"
         alt="Arquitectura integrada en un paisaje natural — imagen conceptual"
         loading="lazy"
         width={images.terrace.width}

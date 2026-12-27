@@ -5,7 +5,7 @@ import sharp from "sharp";
 
 const assetsDir = fileURLToPath(new URL("../src/assets/", import.meta.url));
 const outputDir = path.join(assetsDir, "optimized");
-const imageWidths = [480, 768, 1024];
+const imageWidths = [480, 768, 1024, 1280];
 const imageNames = ["courtyard", "interior", "residence-hero", "stair", "terrace", "urban"];
 
 await mkdir(outputDir, { recursive: true });
