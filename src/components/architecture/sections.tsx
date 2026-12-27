@@ -13,7 +13,7 @@ import {
   X as XSocial,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import logo from "@/assets/logo.png";
+import logo from "@/assets/optimized/logo.webp";
 import {
   images,
   services,
@@ -202,11 +202,13 @@ export function Hero() {
     <section id="inicio" className="hero-ma">
       <img
         className="hero-image"
-        src={images.hero}
+        src={images.hero.src}
+        srcSet={images.hero.srcSet}
+        sizes="(max-width: 760px) 140vw, 100vw"
         alt="Residencia contemporánea de hormigón y piedra junto a un espejo de agua — imagen conceptual"
         fetchPriority="high"
-        width={1672}
-        height={940}
+        width={images.hero.width}
+        height={images.hero.height}
       />
       <div className="container-ma hero-content">
         <div className="reveal">
@@ -281,10 +283,14 @@ export function Studio() {
       <div className="container-ma">
         <div className="studio-grid">
           <img
-            src={images.stair}
+            src={images.stair.src}
+            srcSet={images.stair.srcSet}
+            sizes="(max-width: 760px) calc(100vw - 40px), 50vw"
             alt="Luz natural sobre una escalera y materiales nobles — imagen conceptual"
             className="studio-image"
             loading="lazy"
+            width={images.stair.width}
+            height={images.stair.height}
           />
           <div className="studio-copy">
             <div className="eyebrow">03 / EL ESTUDIO</div>
@@ -408,9 +414,13 @@ export function Philosophy() {
   return (
     <section className="philosophy">
       <img
-        src={images.terrace}
+        src={images.terrace.src}
+        srcSet={images.terrace.srcSet}
+        sizes="100vw"
         alt="Arquitectura integrada en un paisaje natural — imagen conceptual"
         loading="lazy"
+        width={images.terrace.width}
+        height={images.terrace.height}
       />
       <div className="container-ma philosophy-content">
         <div className="eyebrow">07 / NUESTRA FILOSOFÍA</div>

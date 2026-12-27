@@ -11,6 +11,8 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import dmSansFont from "@/assets/fonts/dm-sans-latin.woff2?url";
+import manropeFont from "@/assets/fonts/manrope-latin.woff2?url";
 import { reportApplicationError } from "../lib/application-error-reporting";
 
 function NotFoundComponent() {
@@ -107,11 +109,19 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     links: [
       { rel: "canonical", href: "https://ea-arquitectura.vercel.app/" },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;600&family=Manrope:wght@300;400;500;600;700&display=swap",
+        rel: "preload",
+        as: "font",
+        href: dmSansFont,
+        type: "font/woff2",
+        crossOrigin: "anonymous",
+      },
+      {
+        rel: "preload",
+        as: "font",
+        href: manropeFont,
+        type: "font/woff2",
+        crossOrigin: "anonymous",
       },
       {
         rel: "stylesheet",
